@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Interactivo de Ingeniería de Prompts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Evita el scroll de la página principal */
+        }
+        .slide {
+            /* Se eliminó la altura mínima para evitar problemas de layout */
+            scroll-snap-align: start;
+            display: none; /* Ocultar todas las diapositivas por defecto */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex; /* Mostrar solo la diapositiva activa */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilo para la barra de scroll de los textareas */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 flex flex-col justify-center items-center min-h-screen p-4">
+
+    <div id="workshop-container" class="w-full max-w-5xl h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+        
+        <!-- Contenido de las diapositivas -->
+        <main class="flex-grow overflow-y-auto">
+
+            <!-- Diapositiva 0: Bienvenida -->
+            <div id="slide-0" class="slide active flex-col justify-center items-center text-center p-8 md:p-12">
+                <div class="max-w-2xl">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Taller Práctico de Ingeniería de Prompts</h1>
+                    <p class="text-xl md:text-2xl text-indigo-600 font-semibold mb-6">De Cero a Experto</p>
+                    <p class="text-gray-600 mb-8">
+                        Desarrolla tus habilidades para comunicarte eficazmente con IAs como Gemini y ChatGPT. A través de una serie de misiones, aprenderás a diseñar prompts avanzados para obtener resultados precisos y de alta calidad.
+                    </p>
+                    <button onclick="changeSlide(1)" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full hover:bg-indigo-700 transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+                        ¡Empezar Taller!
+                    </button>
+                </div>
+            </div>
+
+            <!-- Diapositiva 1: Misión 1 -->
+            <div id="slide-1" class="slide p-8 md:p-12">
+                <div class="w-full">
+                    <h2 class="text-3xl font-bold mb-1 text-indigo-600">Misión 1: El Poder del Rol</h2>
+                    <p class="text-gray-600 mb-6">Comprende cómo asignar un rol a la IA transforma radicalmente la respuesta.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">1. Prompt Básico (Sin Rol)</h3>
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <p class="text-gray-700 font-mono text-sm">Explica la computación cuántica.</p>
+                                <button onclick="copyToClipboard('Explica la computación cuántica.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">2. Prompt Avanzado (Con Rol)</h3>
+                            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                                <p class="text-gray-500 text-xs font-semibold mb-1">ROL: EXPERTO ACADÉMICO</p>
+                                <p class="text-gray-700 font-mono text-sm">Actúa como un físico y catedrático universitario especializado en computación cuántica...</p>
+                                <button onclick="copyToClipboard('Actúa como un físico y catedrático universitario especializado en computación cuántica. Explica los principios fundamentales de la computación cuántica, incluyendo los conceptos de qubit, superposición y entrelazamiento. Tu audiencia son estudiantes universitarios de primer año de ingeniería.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <p class="text-gray-500 text-xs font-semibold mb-1">ROL: DIVULGADOR CIENTÍFICO</p>
+                                <p class="text-gray-700 font-mono text-sm">Compórtate como un divulgador científico que escribe para una revista de tecnología muy popular...</p>
+                                <button onclick="copyToClipboard('Compórtate como un divulgador científico que escribe para una revista de tecnología muy popular. Explica qué es la computación cuántica de una manera sencilla, usando analogías y ejemplos cotidianos. El objetivo es que una persona sin conocimientos técnicos pueda entender su potencial impacto en el futuro.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="font-semibold text-lg mb-2">Reflexión</h3>
+                        <textarea class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Escribe aquí tus observaciones: ¿Qué diferencias notaste en el vocabulario, tono y estructura? ¿Por qué es tan importante asignar un rol?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 2: Misión 2 -->
+            <div id="slide-2" class="slide p-8 md:p-12">
+                 <div class="w-full">
+                    <h2 class="text-3xl font-bold mb-1 text-indigo-600">Misión 2: El Contexto es el Rey</h2>
+                    <p class="text-gray-600 mb-6">Aprende a proporcionar contexto para generar respuestas más útiles y personalizadas.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">1. Prompt Básico (Sin Contexto)</h3>
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <p class="text-gray-700 font-mono text-sm">Dame ideas para una cena saludable.</p>
+                                <button onclick="copyToClipboard('Dame ideas para una cena saludable.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">2. Prompt Avanzado (Con Contexto)</h3>
+                            <div class="bg-gray-100 p-4 rounded-lg">
+                                <p class="text-gray-700 font-mono text-sm">Actúa como un nutricionista. Necesito ideas para una cena saludable para dos adultos esta noche. Tenemos poco tiempo, así que la preparación no debe tomar más de 20 minutos. En el refrigerador tenemos pollo, brócoli, pimientos y arroz. Uno de nosotros es intolerante a la lactosa. El objetivo es una comida balanceada, rápida y deliciosa.</p>
+                                <button onclick="copyToClipboard('Actúa como un nutricionista. Necesito ideas para una cena saludable para dos adultos esta noche. Tenemos poco tiempo, así que la preparación no debe tomar más de 20 minutos. En el refrigerador tenemos pollo, brócoli, pimientos y arroz. Uno de nosotros es intolerante a la lactosa. El objetivo es una comida balanceada, rápida y deliciosa.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="font-semibold text-lg mb-2">Reflexión</h3>
+                        <textarea class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Compara la generalidad de la primera respuesta con la utilidad de la segunda. ¿Qué elementos del contexto fueron clave?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 3: Misión 3 -->
+            <div id="slide-3" class="slide p-8 md:p-12">
+                <div class="w-full">
+                    <h2 class="text-3xl font-bold mb-1 text-indigo-600">Misión 3: Formateando la Salida</h2>
+                    <p class="text-gray-600 mb-6">Practica cómo solicitar a la IA que organice la información en formatos específicos.</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="font-semibold text-lg mb-2">1. Prompt Básico (Sin Formato)</h3>
+                            <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                                <p class="text-gray-700 font-mono text-sm">Resume las ventajas de trabajar de forma remota.</p>
+                                <button onclick="copyToClipboard('Resume las ventajas de trabajar de forma remota.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2 mt-6">2. Prompt Avanzado (Con Formato)</h3>
+                             <div class="bg-gray-100 p-4 rounded-lg mb-4">
+                                <p class="text-gray-500 text-xs font-semibold mb-1">FORMATO: TABLA</p>
+                                <p class="text-gray-700 font-mono text-sm">Resume las ventajas y desventajas de trabajar de forma remota. Presenta la información en una tabla...</p>
+                                <button onclick="copyToClipboard('Resume las ventajas y desventajas de trabajar de forma remota. Presenta la información en una tabla con tres columnas: \"Aspecto\", \"Ventajas\" y \"Desventajas\".')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="bg-gray-100 p-4 rounded-lg h-full">
+                                <p class="text-gray-500 text-xs font-semibold mb-1">FORMATO: CORREO ELECTRÓNICO</p>
+                                <p class="text-gray-700 font-mono text-sm">Actúa como un consultor de Recursos Humanos. Redacta un correo electrónico dirigido al CEO de una empresa tradicional, argumentando a favor de implementar una política de trabajo remoto híbrido. Estructura el correo con un saludo profesional, 3 puntos clave que resalten las ventajas para la empresa (productividad, ahorro, talento) y una llamada a la acción para agendar una reunión.</p>
+                                <button onclick="copyToClipboard('Actúa como un consultor de Recursos Humanos. Redacta un correo electrónico dirigido al CEO de una empresa tradicional, argumentando a favor de implementar una política de trabajo remoto híbrido. Estructura el correo con un saludo profesional, 3 puntos clave que resalten las ventajas para la empresa (productividad, ahorro, talento) y una llamada a la acción para agendar una reunión.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="font-semibold text-lg mb-2">Reflexión</h3>
+                        <textarea class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="¿Cómo cambia el formato la manera en que usas la información? Piensa en otros formatos útiles para ti."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 4: Misión 4 -->
+            <div id="slide-4" class="slide p-8 md:p-12">
+                 <div class="w-full">
+                    <h2 class="text-3xl font-bold mb-1 text-indigo-600">Misión 4: El Refinamiento Iterativo</h2>
+                    <p class="text-gray-600 mb-6">Experimenta el proceso de "conversar" con la IA para refinar tus resultados.</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <p class="text-gray-500 text-xs font-semibold mb-1">1. PROMPT INICIAL</p>
+                            <p class="text-gray-700 font-mono text-sm">Crea una historia corta de fantasía.</p>
+                             <button onclick="copyToClipboard('Crea una historia corta de fantasía.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <p class="text-gray-500 text-xs font-semibold mb-1">2. PRIMER REFINAMIENTO (DETALLES)</p>
+                            <p class="text-gray-700 font-mono text-sm">La historia es interesante, pero haz que el protagonista no sea un guerrero, sino un inventor anciano que vive en una ciudad construida sobre un gigante dormido.</p>
+                             <button onclick="copyToClipboard('La historia es interesante, pero haz que el protagonista no sea un guerrero, sino un inventor anciano que vive en una ciudad construida sobre un gigante dormido.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-lg">
+                            <p class="text-gray-500 text-xs font-semibold mb-1">3. SEGUNDO REFINAMIENTO (CONFLICTO)</p>
+                            <p class="text-gray-700 font-mono text-sm">Excelente. Ahora, introduce un conflicto: el gigante está empezando a despertar y el inventor es el único que sabe cómo calmarlo...</p>
+                             <button onclick="copyToClipboard('Excelente. Ahora, introduce un conflicto: el gigante está empezando a despertar y el inventor es el único que sabe cómo calmarlo usando una de sus viejas invenciones, pero le falta una pieza clave.')" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="font-semibold text-lg mb-2">Reflexión</h3>
+                        <textarea class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Describe cómo cambió la historia con cada iteración. ¿En qué otras tareas podrías usar este enfoque de diálogo?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 5: Desafío Final -->
+            <div id="slide-5" class="slide p-8 md:p-12">
+                 <div class="w-full">
+                    <h2 class="text-3xl font-bold mb-1 text-indigo-600">Desafío Final: Tu Proyecto "Prompt Experto"</h2>
+                    <p class="text-gray-600 mb-6">Integra todas las habilidades aprendidas en un proyecto personal o profesional.</p>
+                    
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">1. Elige tu proyecto</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Piensa en una tarea real que quieras completar (ej: plan de marketing, guion para una presentación, plan de viaje, rutina de estudio, etc.).</p>
+                        
+                        <h3 class="font-semibold text-lg mb-2">2. Desarrolla tu "Prompt Maestro"</h3>
+                        <p class="text-gray-600 mb-4 text-sm">Dedica tiempo a construir un prompt inicial muy detallado. Asegúrate de incluir Rol, Tarea, Contexto y Formato.</p>
+                        <textarea id="master-prompt" class="w-full h-40 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Escribe aquí tu prompt maestro..."></textarea>
+                         <button onclick="copyToClipboard(document.getElementById('master-prompt').value)" class="mt-2 text-sm text-indigo-600 hover:text-indigo-800 font-medium">Copiar mi Prompt Maestro</button>
+                    </div>
+
+                    <div class="mt-6">
+                        <h3 class="font-semibold text-lg mb-2">3. Entrega (Autoevaluación)</h3>
+                        <textarea class="w-full h-32 p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition" placeholder="Documenta tu proceso. Resume los pasos de refinamiento que realizaste y tu reflexión final sobre cómo la calidad de tu prompt influyó en el resultado."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diapositiva 6: Finalización -->
+            <div id="slide-6" class="slide flex-col justify-center items-center text-center p-8 md:p-12">
+                <div class="max-w-2xl">
+                    <svg class="w-24 h-24 text-green-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">¡Felicidades!</h1>
+                    <p class="text-gray-600 mb-8 text-lg">
+                        Has completado el taller. La ingeniería de prompts es una habilidad que mejora con la práctica. Sigue experimentando y descubriendo nuevas formas de comunicarte con estas poderosas herramientas.
+                    </p>
+                    <button onclick="changeSlide(0)" class="bg-gray-200 text-gray-800 font-bold py-3 px-8 rounded-full hover:bg-gray-300 transition-transform transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-gray-300">
+                        Reiniciar Taller
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Navegación y Progreso -->
+        <footer class="bg-gray-50 border-t border-gray-200 p-4 flex items-center justify-between">
+            <button id="prev-btn" onclick="changeSlide(currentSlide - 1)" class="px-6 py-2 bg-white border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed transition">Anterior</button>
+            <div id="progress" class="text-sm font-medium text-gray-600"></div>
+            <div class="flex items-center space-x-2">
+                <a href="https://gemini.google.com" target="_blank" class="px-4 py-2 bg-blue-100 text-blue-800 rounded-md hover:bg-blue-200 text-sm font-semibold transition">Abrir Gemini</a>
+                <a href="https://chat.openai.com" target="_blank" class="px-4 py-2 bg-green-100 text-green-800 rounded-md hover:bg-green-200 text-sm font-semibold transition">Abrir ChatGPT</a>
+            </div>
+            <button id="next-btn" onclick="changeSlide(currentSlide + 1)" class="px-6 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition">Siguiente</button>
+        </footer>
+
+    </div>
+    
+    <!-- Toast de notificación -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white py-2 px-4 rounded-lg shadow-lg opacity-0 transform translate-y-2 transition-all duration-300">
+        ¡Prompt copiado!
+    </div>
+
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progressIndicator = document.getElementById('progress');
+        const workshopContainer = document.getElementById('workshop-container');
+
+        function updateUI() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+
+            // Ocultar o mostrar el footer basado en la diapositiva de bienvenida
+            const footer = document.querySelector('footer');
+            if (currentSlide === 0) {
+                footer.style.display = 'none';
+            } else {
+                footer.style.display = 'flex';
+            }
+
+            prevBtn.disabled = currentSlide <= 1;
+            nextBtn.disabled = currentSlide >= totalSlides - 1;
+
+            if (currentSlide > 0) {
+                 progressIndicator.textContent = `Paso ${currentSlide} de ${totalSlides - 2}`;
+            } else {
+                progressIndicator.textContent = '';
+            }
+
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.style.display = 'none';
+            } else if (currentSlide > 0) {
+                 nextBtn.style.display = 'block';
+            }
+        }
+
+        function changeSlide(newSlide) {
+            currentSlide = newSlide;
+            if (currentSlide < 0) currentSlide = 0;
+            if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+            
+            // Forzar el scroll de la sección principal al inicio
+            const mainContent = document.querySelector('main');
+            mainContent.scrollTop = 0;
+
+            updateUI();
+        }
+
+        function copyToClipboard(text) {
+            // Se utiliza document.execCommand('copy') como método principal
+            // ya que es más compatible con entornos de iframe.
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed'; // Evita que se vea en la pantalla.
+            textArea.style.left = '-9999px';
+            textArea.style.top = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('La copia al portapapeles falló', err);
+            }
+            document.body.removeChild(textArea);
+
+
+            // Mostrar notificación
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2000);
+        }
+
+        // Inicializar la UI
+        document.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+</body>
+</html>
+
